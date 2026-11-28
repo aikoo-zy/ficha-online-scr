@@ -29,13 +29,13 @@ const Armas = (() => {
   const ARMAS_PEQUENAS = ["revolver", "pistola", "rifle"];
   const MUNICOES = [
     { id: "normal", nome: "Normal", efeito: "Munição comum." },
-    { id: "dumdum", nome: "Dum-Dum", armas: ARMAS_PEQUENAS, efeito: "Dano da arma +1 de Dor." },
+    { id: "dumdum", nome: "Dum-Dum", armas: ARMAS_PEQUENAS, efeito: "Causa o dano da arma + 1 de dano em Dor." },
     { id: "express", nome: "Express", armas: ARMAS_PEQUENAS, efeito: "Remove a penalidade de disparos à distância." },
-    { id: "envenenada", nome: "Envenenada", armas: ARMAS_PEQUENAS, efeito: "1 de Dor por turno durante 3 turnos." },
+    { id: "envenenada", nome: "Envenenada", armas: ARMAS_PEQUENAS, efeito: "Além do dano da arma, causa 1 de dano em Dor por turno durante 3 turnos." },
     { id: "balote", nome: "Balote", armas: ["escopeta"], efeito: "Remove a penalidade de disparos à longa distância." },
-    { id: "incendiaria", nome: "Incendiária", armas: ["escopeta"], efeito: "Dano da arma +1 de Dor por turno durante 3 turnos." },
-    { id: "ponta-vermelha", nome: "Ponta Vermelha", armas: ["fuzil"], efeito: "Sangramento: 1 de Vida por turno até o fim do combate." },
-    { id: "explosiva", nome: "Explosiva", armas: ["fuzil"], efeito: "−2 no Teste de Violência; o dano do fuzil vira 7 de Vida." },
+    { id: "incendiaria", nome: "Incendiária", armas: ["escopeta"], efeito: "Causa o dano da escopeta + 1 de dano em Dor por turno durante 3 turnos." },
+    { id: "ponta-vermelha", nome: "Ponta Vermelha", armas: ["fuzil"], efeito: "Além do dano do fuzil, causa Sangramento: 1 de dano em Vida por turno até o fim do combate." },
+    { id: "explosiva", nome: "Explosiva", armas: ["fuzil"], efeito: "−2 no Teste de Violência. O dano do fuzil passa a causar 7 de dano em Vida." },
   ];
   const munDe = id => MUNICOES.find(m => m.id === id) || MUNICOES[0];
   const permitidas = tipoArma => MUNICOES.filter(m => !m.armas || m.armas.includes(tipoArma));
